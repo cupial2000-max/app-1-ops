@@ -1,0 +1,28 @@
+
+pipeline {
+    agent any
+
+    parameters {
+        booleanParam(
+            name: 'PROBA_BLEDU',
+            defaultValue: false,
+            description: 'Zaznacz, aby zasymulowac blad pobierania nowosci'
+        )
+    }
+
+    stages {
+        stage('Nowosci') {
+            steps {
+                warnError('Nie udalo sie pobrac nowosci') {
+                    powershell './steam/proba-nowosci.ps1'
+                }
+            }
+        }
+
+        stage('Gracze online') {
+            steps {
+                powershell './steam/gracze.ps1'
+            }
+        }
+    }
+}
